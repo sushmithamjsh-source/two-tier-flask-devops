@@ -5,6 +5,7 @@ from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
+
 DB_CONFIG = {
     "host": os.environ.get("MYSQL_HOST", "localhost"),
     "user": os.environ.get("MYSQL_USER", "root"),
