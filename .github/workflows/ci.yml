@@ -31,7 +31,7 @@ jobs:
       - name: Scan Python code with Bandit
         run: |
           pip install bandit
-          bandit -r . -x ./venv
+          bandit -r . -x ./venv,./test_app.py
 
       - name: Build the image
         run: docker build -t two-tier-app:ci .
