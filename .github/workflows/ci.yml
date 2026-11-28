@@ -18,3 +18,29 @@ jobs:
         - run: pip install -r requirements-dev.txt
 
         - run: pytest -v
+
+  security:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+
+        - uses: actions/setup-python@v5
+          with:
+            python-version: "3.12"
+
+        - name: Scan Python code with Bandit
+          run: |
+              pip install bandit
+              bandit -r . -x ./venv
+
+
+        - name: Build the image
+          run: docker build -t two-tier-app:ci
+
+        - name: Scan the image with Trivy
+          uses: aquasecurity/trivy-action@0.28.0
+          with:
+            image-ref: two-tier-app:ci
+            severity: HIGH,CRITICAL
+            exit-code: "0"
+
